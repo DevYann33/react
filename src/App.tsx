@@ -12,35 +12,42 @@ const pokemonList = [
   {
     name: "mew",
     imgSrc:
-    "https://www.pokemon.com/static-assets/content-assets/cms2/img/pokedex/full/151.png"
+      "https://www.pokemon.com/static-assets/content-assets/cms2/img/pokedex/full/151.png"
+  },
+  {
+    name: "charmander",
+    imgSrc:
+      "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/4.png",
+  },
+  {
+    name: "squirtle",
+    imgSrc:
+      "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/7.png",
+  },
+  {
+    name: "pikachu",
+    imgSrc:
+      "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png",
   },
 ];
 
 function App() {
-  const [pokemonName, setPokemonName] = useState("bulbasaur")
+  const [pokemonActive, setPokemonActive] = useState(pokemonList[0])
 
-  const pokemon = pokemonList.find((pokemon) => pokemon.name === pokemonName);
-
-  if (pokemon == null) {
-    throw new Error("Invalid pokemon name");
-  }
 
   return (
     <>
-    <div>
-      <button type="button" onClick={() => setPokemonName(("bulbasaur"))}
-        >bulbasaur</button>
-
-      <button type="button" onClick={() => setPokemonName(("mew"))}
-        >mew</button>  
-
-
-      <PokemonCard pokemon={pokemon} />
-    </div>
-
-    
+      <PokemonCard pokemon={pokemonActive}/>
+      <nav>
+        {pokemonList
+          .map((pokemon) => (
+            <button type="button" onClick={() => setPokemonActive((pokemon))}>{pokemon.name}</button>
+          ))
+        }
+      </nav>
     </>
-  );
-}
+    );
+  }
+
 
 export default App;

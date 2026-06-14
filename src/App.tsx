@@ -2,6 +2,7 @@ import "./App.css";
 import { useState } from "react";
 
 import PokemonCard from "./components/PokemonCard";
+import NavBar from "./components/NavBar";
 
 const pokemonList = [
   {
@@ -37,14 +38,11 @@ function App() {
 
   return (
     <>
-      <PokemonCard pokemon={pokemonActive}/>
-      <nav>
-        {pokemonList
-          .map((pokemon) => (
-            <button type="button" onClick={() => setPokemonActive((pokemon))}>{pokemon.name}</button>
-          ))
-        }
-      </nav>
+      
+        <div>
+            <NavBar setPokemonActive={setPokemonActive} pokemonList={pokemonList}/>
+            <PokemonCard pokemon={pokemonActive}/>
+        </div>
     </>
     );
   }

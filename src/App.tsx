@@ -1,5 +1,5 @@
 import "./App.css";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import PokemonCard from "./components/PokemonCard";
 import NavBar from "./components/NavBar";
@@ -35,12 +35,17 @@ const pokemonList = [
 function App() {
   const [pokemonActive, setPokemonActive] = useState(pokemonList[0])
 
+  useEffect(
+    () => {
+      alert("hello pokemon trainer :)")
+    },[]
+  )
 
   return (
     <>
       
         <div>
-            <NavBar setPokemonActive={setPokemonActive} pokemonList={pokemonList}/>
+            <NavBar pokemonActive= {pokemonActive} setPokemonActive={setPokemonActive} pokemonList={pokemonList}/>
             <PokemonCard pokemon={pokemonActive}/>
         </div>
     </>

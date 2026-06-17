@@ -4,6 +4,8 @@
 
 .pokemonCard {
   border: solid 30px; color: rgb(68, 179, 68);
+  width: 50%;
+  margin: auto;
 }
   .pokemonCard img {
     width: 100%;

@@ -4,23 +4,28 @@ interface Pokemon {
 }
 
 interface NavBarProps {
+  pokemonActive: (name: string) => void;
   setPokemonActive: (name: string) => void;
   pokemonList: Pokemon[];
 }
 
 
-function NavBar({setPokemonActive ,pokemonList}: NavBarProps) {
+function NavBar({pokemonActive, setPokemonActive ,pokemonList}: NavBarProps) {
+  
+  {pokemonActive.name === "pikachu" && alert("pika pikachu")};
+
   return (
     <nav>
+      
         {pokemonList
         .map((pokemon) => (
             <button 
-            // key={pokemon.name}
             type="button" 
             onClick={() => setPokemonActive((pokemon))}>{pokemon.name}</button>
             ))
         }
     </nav>
+    
   );
 }
 
